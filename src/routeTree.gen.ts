@@ -10,33 +10,120 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortalRouteImport } from './routes/portal'
+import { Route as PortalIndexRouteImport } from './routes/portal.index'
+import { Route as PortalModuleIdRouteImport } from './routes/portal.$moduleId'
+import { Route as PortalApprovalsRouteImport } from './routes/portal.approvals'
+import { Route as PortalConnectionsRouteImport } from './routes/portal.connections'
+import { Route as PortalControlsRouteImport } from './routes/portal.controls'
+import { Route as PortalPayrollRouteImport } from './routes/portal.payroll'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalIndexRoute = PortalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalModuleIdRoute = PortalModuleIdRouteImport.update({
+  id: '/$moduleId',
+  path: '/$moduleId',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalApprovalsRoute = PortalApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalConnectionsRoute = PortalConnectionsRouteImport.update({
+  id: '/connections',
+  path: '/connections',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalControlsRoute = PortalControlsRouteImport.update({
+  id: '/controls',
+  path: '/controls',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalPayrollRoute = PortalPayrollRouteImport.update({
+  id: '/payroll',
+  path: '/payroll',
+  getParentRoute: () => PortalRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/portal': typeof PortalRouteWithChildren
+  '/portal/$moduleId': typeof PortalModuleIdRoute
+  '/portal/approvals': typeof PortalApprovalsRoute
+  '/portal/connections': typeof PortalConnectionsRoute
+  '/portal/controls': typeof PortalControlsRoute
+  '/portal/payroll': typeof PortalPayrollRoute
+  '/portal/': typeof PortalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/portal/$moduleId': typeof PortalModuleIdRoute
+  '/portal/approvals': typeof PortalApprovalsRoute
+  '/portal/connections': typeof PortalConnectionsRoute
+  '/portal/controls': typeof PortalControlsRoute
+  '/portal/payroll': typeof PortalPayrollRoute
+  '/portal': typeof PortalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/portal': typeof PortalRouteWithChildren
+  '/portal/$moduleId': typeof PortalModuleIdRoute
+  '/portal/approvals': typeof PortalApprovalsRoute
+  '/portal/connections': typeof PortalConnectionsRoute
+  '/portal/controls': typeof PortalControlsRoute
+  '/portal/payroll': typeof PortalPayrollRoute
+  '/portal/': typeof PortalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/portal'
+    | '/portal/$moduleId'
+    | '/portal/approvals'
+    | '/portal/connections'
+    | '/portal/controls'
+    | '/portal/payroll'
+    | '/portal/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/portal/$moduleId'
+    | '/portal/approvals'
+    | '/portal/connections'
+    | '/portal/controls'
+    | '/portal/payroll'
+    | '/portal'
+  id:
+    | '__root__'
+    | '/'
+    | '/portal'
+    | '/portal/$moduleId'
+    | '/portal/approvals'
+    | '/portal/connections'
+    | '/portal/controls'
+    | '/portal/payroll'
+    | '/portal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PortalRoute: typeof PortalRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +135,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/': {
+      id: '/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/$moduleId': {
+      id: '/portal/$moduleId'
+      path: '/$moduleId'
+      fullPath: '/portal/$moduleId'
+      preLoaderRoute: typeof PortalModuleIdRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/approvals': {
+      id: '/portal/approvals'
+      path: '/approvals'
+      fullPath: '/portal/approvals'
+      preLoaderRoute: typeof PortalApprovalsRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/connections': {
+      id: '/portal/connections'
+      path: '/connections'
+      fullPath: '/portal/connections'
+      preLoaderRoute: typeof PortalConnectionsRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/controls': {
+      id: '/portal/controls'
+      path: '/controls'
+      fullPath: '/portal/controls'
+      preLoaderRoute: typeof PortalControlsRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/payroll': {
+      id: '/portal/payroll'
+      path: '/payroll'
+      fullPath: '/portal/payroll'
+      preLoaderRoute: typeof PortalPayrollRouteImport
+      parentRoute: typeof PortalRoute
+    }
   }
 }
 
+interface PortalRouteChildren {
+  PortalModuleIdRoute: typeof PortalModuleIdRoute
+  PortalApprovalsRoute: typeof PortalApprovalsRoute
+  PortalConnectionsRoute: typeof PortalConnectionsRoute
+  PortalControlsRoute: typeof PortalControlsRoute
+  PortalPayrollRoute: typeof PortalPayrollRoute
+  PortalIndexRoute: typeof PortalIndexRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalModuleIdRoute: PortalModuleIdRoute,
+  PortalApprovalsRoute: PortalApprovalsRoute,
+  PortalConnectionsRoute: PortalConnectionsRoute,
+  PortalControlsRoute: PortalControlsRoute,
+  PortalPayrollRoute: PortalPayrollRoute,
+  PortalIndexRoute: PortalIndexRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PortalRoute: PortalRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

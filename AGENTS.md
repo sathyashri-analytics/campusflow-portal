@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Role permissions and approval rules live in `src/lib/portal-access.ts` and are covered by `src/test/portal-access.test.ts`; UI reads them from there instead of re-deciding access in components. Why: one place to keep the SOP's controls correct.
+- Module menus, submenus and sample records live in `src/lib/portal-data.ts`; pages under `src/routes/portal.*` render them generically. Why: the SOP's menu structure changes in one file.
+- The app is frontend-only: signed-in role and workflow state are held in `src/components/portal/portal-context.tsx`, with no backend. Why: the user asked for UI only.
